@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  --noche: #07070a;
+  --morado: #4f1d80;
+  --morado-profundo: #120a1f;
+  --verde: #04b686;
+  --luz: #fdc80a;
+  --lila: #b765ed;
+  --mute: #b9b2c6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--noche);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
