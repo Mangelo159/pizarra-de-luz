@@ -192,9 +192,20 @@
   gap: clamp(8px, 1.4dvh, 12px);
 }
 
+/* Solo la lista de palabras se encoge; lo demás nunca se encima. */
+.form > :not(.chips) {
+  flex-shrink: 0;
+}
+
+/* La pregunta guía puede ser larga: tamaño de lectura, líneas parejas y una barra de luz a la izquierda. */
 .question {
-  font-size: 20px;
-  font-weight: 600;
+  padding-left: 12px;
+  border-left: 3px solid var(--light);
+  font-size: clamp(15px, 2.3dvh, 18px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: rgb(255 255 255 / 0.92);
 }
 
 .field {
@@ -210,13 +221,14 @@
   color: #fff;
   font: inherit;
   font-size: 18px; /* 16 px o más evita el zoom automático en iPhone */
-  padding: 0 70px 0 18px;
+  padding: 0 52px 0 14px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .input::placeholder {
-  color: rgb(255 255 255 / 0.4);
+  color: rgb(255 255 255 / 0.45);
+  font-size: 14px;
 }
 
 .input:focus-visible {
@@ -227,10 +239,10 @@
 
 .counter {
   position: absolute;
-  right: 16px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: rgb(255 255 255 / 0.55);
 }
@@ -332,13 +344,23 @@
   }
 }
 
+/* "o elige una palabra": texto con el color de la luz entre dos líneas que se desvanecen. */
 .divider {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 2px;
-  font-size: 13px;
-  color: rgb(255 255 255 / 0.55);
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--light);
+}
+
+.divider span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .divider::before,
@@ -346,7 +368,11 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: rgb(255 255 255 / 0.12);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--light) 55%, transparent));
+}
+
+.divider::after {
+  transform: scaleX(-1);
 }
 
 /* Si las palabras no caben, solo esta lista se desliza dentro de la tarjeta. */
@@ -364,20 +390,22 @@
 .chip {
   min-height: 40px;
   padding: 0 11px;
-  border: 1px solid rgb(255 255 255 / 0.16);
+  border: 1px solid color-mix(in srgb, var(--light) 35%, transparent);
   border-radius: 22px;
-  background: rgb(255 255 255 / 0.05);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--light) 14%, transparent), color-mix(in srgb, var(--light) 4%, transparent));
   color: #fff;
   font: inherit;
   font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .chip:hover,
 .chip:active {
-  background: color-mix(in srgb, var(--light) 22%, transparent);
+  background: color-mix(in srgb, var(--light) 28%, transparent);
   border-color: var(--light);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--light) 35%, transparent);
   transform: translateY(-1px);
 }
 
@@ -403,12 +431,15 @@
   width: auto;
 }
 
-/* Celulares bajos (como iPhone SE): se quita la frase de apoyo para que todo quepa en una pantalla. */
-@media (max-height: 700px) {
+/* En la mayoría de celulares se quita la frase de apoyo para que quepan la pregunta y las palabras. */
+@media (max-height: 800px) {
   .lead {
     display: none;
   }
+}
 
+/* Celulares bajos (como iPhone SE): menos espacio arriba. */
+@media (max-height: 700px) {
   .page {
     --head-gap: 30px;
   }

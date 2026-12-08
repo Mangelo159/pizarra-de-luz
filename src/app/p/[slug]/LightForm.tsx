@@ -131,7 +131,7 @@ export default function LightForm(props: {
           maxLength={maxChars}
           autoComplete="off"
           autoCapitalize="words"
-          placeholder="Tu nombre"
+          placeholder="Escribe tu nombre o una palabra"
           aria-describedby="status"
           onChange={(e) => onChange(e.target.value)}
         />
@@ -150,7 +150,9 @@ export default function LightForm(props: {
       {words.length > 0 && (
         <>
           <p className={styles.divider}>
-            <span>o elige una palabra</span>
+            <span>
+              <Icon name="sparkle" size={14} /> o elige una palabra
+            </span>
           </p>
           <div className={styles.chips}>
             {words.map((word) => (
