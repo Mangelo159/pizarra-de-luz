@@ -45,7 +45,8 @@ export default function QrCode({ path, size, logo, qrStyle, downloadName }: Prop
         cornersSquareOptions: { type: st.corners, color: st.cornerColor },
         cornersDotOptions: { type: st.cornerDots, color: st.cornerColor },
         backgroundOptions: { color: st.background },
-        imageOptions: { crossOrigin: "anonymous", margin: 6, imageSize: st.logoSize },
+        // En las miniaturas un margen fijo de 6 px no cabe y la imagen queda con alto negativo.
+        imageOptions: { crossOrigin: "anonymous", margin: Math.min(6, Math.round(size / 35)), imageSize: st.logoSize },
       });
       box.current.replaceChildren();
       qr.current.append(box.current);

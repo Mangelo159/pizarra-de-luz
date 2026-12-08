@@ -462,10 +462,12 @@ export function createScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
     coreGlow.material.opacity = 0.35 + 0.65 * dim;
   }
 
-  const clock = new THREE.Clock();
+  const timer = new THREE.Timer();
+  timer.connect(document); // si la pestaña estuvo oculta, no da un salto al volver
   let frame = 0;
-  function loop() {
-    const dt = Math.min(clock.getDelta(), 0.05);
+  function loop(time?: number) {
+    timer.update(time);
+    const dt = Math.min(timer.getDelta(), 0.05);
     world.rotation.y += dt * (reduce ? 0.04 : 0.11); // ≈ una vuelta por minuto
     orbits.rotation.y -= dt * 0.03;
     step(dt);
@@ -522,6 +524,12 @@ export function createScene(canvas: HTMLCanvasElement, opts: SceneOptions) {
       });
       composer.dispose();
       renderer.dispose();
+      timer.dispose();
+      // El lienzo conserva su contexto WebGL: si la escena se vuelve a crear en él (p. ej. al cambiar
+      // un color en el editor), estas opciones quedarían puestas y WebGL avisa al iniciar.
+      const gl = renderer.getContext();
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     },
   };
 }
