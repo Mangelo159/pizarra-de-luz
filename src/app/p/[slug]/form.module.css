@@ -3,16 +3,22 @@
   --bg: #1e0b38;
   --light: #fdc80a;
   --glass: rgb(255 255 255 / 0.07);
+  --pad-top: clamp(16px, 4dvh, 40px);
+  /* deja ver la luz de arriba, pero se encoge en pantallas bajas para que todo quepa sin bajar */
+  --head-gap: clamp(28px, 8dvh, 118px);
 
   position: relative;
   isolation: isolate;
-  min-height: 100dvh;
-  overflow: hidden;
-  padding: 40px 20px 28px;
+  /* La página mide una pantalla: nadie tiene que bajar. Si la pantalla es muy baja
+     (celular acostado o teclado abierto) recién ahí se puede deslizar. */
+  height: 100dvh;
+  min-height: 520px;
+  overflow-x: hidden;
+  padding: var(--pad-top) 20px clamp(12px, 2.5dvh, 28px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: clamp(10px, 2.2dvh, 22px);
   background: radial-gradient(130% 70% at 50% 0%, color-mix(in srgb, var(--bg) 78%, #fff 10%), var(--bg) 65%);
 }
 
@@ -106,7 +112,7 @@
 /* Luz que respira detrás del título */
 .orb {
   position: absolute;
-  top: -80px;
+  top: calc(var(--pad-top) + var(--head-gap) - 215px); /* sube junto con el título para no taparlo */
   left: 50%;
   width: 280px;
   height: 280px;
@@ -128,7 +134,7 @@
 /* ---------- Encabezado ---------- */
 .head {
   position: relative;
-  margin-top: 118px;
+  margin-top: var(--head-gap);
   text-align: center;
 }
 
@@ -147,7 +153,7 @@
 
 .title {
   margin-top: 12px;
-  font-size: clamp(32px, 9.5vw, 44px);
+  font-size: clamp(30px, min(9.5vw, 5.5dvh), 44px);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -159,7 +165,7 @@
 }
 
 .lead {
-  margin-top: 10px;
+  margin-top: 6px;
   color: rgb(255 255 255 / 0.75);
   font-size: 15px;
 }
@@ -168,7 +174,7 @@
 .card,
 .form {
   position: relative;
-  padding: 22px 20px;
+  padding: clamp(14px, 2.6dvh, 22px) 18px;
   border: 1px solid transparent;
   border-radius: 24px;
   background:
@@ -180,9 +186,10 @@
 }
 
 .form {
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: clamp(8px, 1.4dvh, 12px);
 }
 
 .question {
@@ -196,7 +203,7 @@
 
 .input {
   width: 100%;
-  height: 58px;
+  height: clamp(50px, 7dvh, 58px);
   border-radius: 16px;
   border: 1.5px solid rgb(255 255 255 / 0.16);
   background: rgb(255 255 255 / 0.05);
@@ -234,7 +241,8 @@
 
 .status {
   min-height: 20px;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.35;
   color: rgb(255 255 255 / 0.65);
 }
 
@@ -246,7 +254,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--light) 16%, transparent);
   color: #fff;
@@ -269,7 +277,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 58px;
+  min-height: clamp(50px, 7dvh, 58px);
   border: 0;
   border-radius: 16px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--light) 85%, #fff), var(--light));
@@ -328,7 +336,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 2px;
   font-size: 13px;
   color: rgb(255 255 255 / 0.55);
 }
@@ -341,22 +349,27 @@
   background: rgb(255 255 255 / 0.12);
 }
 
+/* Si las palabras no caben, solo esta lista se desliza dentro de la tarjeta. */
 .chips {
+  min-height: 50px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 3px; /* deja ver el borde de foco y el salto al tocar */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .chip {
-  min-height: 44px;
-  padding: 0 16px;
+  min-height: 40px;
+  padding: 0 11px;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 22px;
   background: rgb(255 255 255 / 0.05);
   color: #fff;
   font: inherit;
-  font-size: 15px;
+  font-size: 13.5px;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
@@ -377,8 +390,8 @@
 .logos {
   margin-top: auto;
   width: auto !important;
-  padding: 8px 14px;
-  border-radius: 14px;
+  padding: 6px 12px;
+  border-radius: 12px;
   background: #fff;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
 }
@@ -386,6 +399,17 @@
 .logos img {
   display: block;
   max-width: 100%;
-  height: 34px;
+  height: clamp(24px, 4dvh, 34px);
   width: auto;
+}
+
+/* Celulares bajos (como iPhone SE): se quita la frase de apoyo para que todo quepa en una pantalla. */
+@media (max-height: 700px) {
+  .lead {
+    display: none;
+  }
+
+  .page {
+    --head-gap: 30px;
+  }
 }
