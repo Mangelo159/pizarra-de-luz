@@ -13,9 +13,18 @@ const START_NAMES = 24;
 type Props = { fonts: string[]; bgColor: string; trailColor: string; coreColor: string; words: string[] };
 
 /** Vista previa de la escena real, con botones para simular llegadas. */
+// Cambiar un color rehace toda la escena 3D; mientras se arrastra el selector se espera a que pare.
+const COLOR_DELAY_MS = 300;
+
 export default function PreviewScene(props: Props) {
   const [run, setRun] = useState(0); // cambiarlo reinicia la escena
-  return <PreviewRun key={run} {...props} onReset={() => setRun((r) => r + 1)} />;
+  const { bgColor, trailColor, coreColor } = props;
+  const [colors, setColors] = useState({ bgColor, trailColor, coreColor });
+  useEffect(() => {
+    const timer = setTimeout(() => setColors({ bgColor, trailColor, coreColor }), COLOR_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [bgColor, trailColor, coreColor]);
+  return <PreviewRun key={run} {...props} {...colors} onReset={() => setRun((r) => r + 1)} />;
 }
 
 function PreviewRun({ fonts, bgColor, trailColor, coreColor, words, onReset }: Props & { onReset: () => void }) {
